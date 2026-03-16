@@ -13,7 +13,6 @@ import os
 from IPython import embed
 from torch.utils.data import Dataset, DataLoader
 import random
-import open3d as o3d
 from PIL import Image
 from torchvision import transforms as TF
 

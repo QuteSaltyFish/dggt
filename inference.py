@@ -17,7 +17,6 @@ import matplotlib
 import matplotlib.pyplot as plt
 from skimage.metrics import peak_signal_noise_ratio, structural_similarity
 import lpips
-import open3d as o3d
 from third_party.difix.infer import process_images_with_difix
 from third_party.TAPIP3D.utils.inference_utils import load_model, read_video, inference, get_grid_queries, resize_depth_bilinear
 from dggt.models.vggt import VGGT
@@ -297,7 +296,7 @@ def main():
             scene_name = str(scene_idx).zfill(3)
             inference_time = time.time() - start_time
             inference_time_list.append(inference_time)
-            if args.difix:
+            if args.diffusion:
                 processed_frames = []
                 for i in range(rendered_image.shape[0]):
                     frame = rendered_image[i].detach().cpu().clamp(0, 1)

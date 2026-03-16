@@ -1,6 +1,5 @@
 import numpy as np
 import math
-import open3d as o3d
 from dggt.models.projector import Projector
 from gsplat.rendering import rasterization
 import torch

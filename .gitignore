@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Output
+output/
+
+# Data
+data/data
+pretrained/
+
+# IDE
+.vscode/
+.idea/

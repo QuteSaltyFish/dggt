@@ -4,7 +4,6 @@ import logging
 import os
 
 import numpy as np
-import open3d as o3d
 import torch
 import torch.distributed as dist
 
@@ -41,7 +40,8 @@ def export_points_to_ply(
     
     # clamp colors
     colors = np.clip(colors, a_min=0., a_max=1.)
-    
+
+    import open3d as o3d
     pcd = o3d.geometry.PointCloud()
     pcd.points = o3d.utility.Vector3dVector(positions)
     pcd.colors = o3d.utility.Vector3dVector(colors)
@@ -66,6 +66,7 @@ def export_gaussians_to_ply(model, path, name='point_cloud.ply', aabb=None):
             vis_mask = torch.ones_like(positions[:, 0], dtype=torch.bool)
             
         positions = ((positions[vis_mask] - aabb_center) / aabb_sacle_max).cpu().numpy()
+        import open3d as o3d
         map_to_tensors["positions"] = o3d.core.Tensor(positions, o3d.core.float32)
         map_to_tensors["normals"] = o3d.core.Tensor(np.zeros_like(positions), o3d.core.float32)
 
